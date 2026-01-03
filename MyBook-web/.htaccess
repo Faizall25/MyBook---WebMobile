@@ -1,0 +1,8 @@
+# .htaccess for public folder (if using Apache)
+Options -Indexes
+RewriteEngine On
+# Redirect to index if file/folder not exists
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [L]
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
